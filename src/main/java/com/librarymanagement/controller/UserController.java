@@ -1,6 +1,7 @@
 package com.librarymanagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,5 +21,10 @@ public class UserController {
     public String registerUser(@RequestBody UserDTO userDTO) {
         userService.registerUser(userDTO);
         return "User registered successfully!";  // ✅ Now returns a String message
+    }
+
+    @GetMapping("/")
+    public String home() {
+        return "Welcome to Library Management System!";
     }
 }
